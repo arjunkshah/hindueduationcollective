@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hindu Education Collective</title>
+  <meta name="description" content="America's Hindu media company." />
+  <style>
+    :root {
+      --bg: #0f0a08;
+      --text: #f5efe6;
+      --muted: #b8a99a;
+      --accent: #e8a838;
+      --accent-soft: #e8a83833;
+      --border: #2a221c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+      text-align: center;
+    }
+    .mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 32px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: var(--accent);
+      box-shadow: 0 0 40px var(--accent-soft);
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .tagline {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+    .line {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 40px;
+    }
+    footer {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="mark" aria-hidden="true">ॐ</div>
+    <h1>Hindu Education Collective</h1>
+    <p class="tagline">America's Hindu media company</p>
+    <div class="line"></div>
+    <p class="lead">
+      Stories, education, and media rooted in Hindu thought — built for audiences across the United States.
+    </p>
+    <footer>
+      <p>Coming soon</p>
+      <p style="margin-top: 16px">
+        <a href="https://github.com/arjunkshah/hindueduationcollective">GitHub</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
