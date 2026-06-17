@@ -415,6 +415,26 @@ main {
   accent-color: var(--gold-dark);
 }
 
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+  width: auto;
+  accent-color: var(--gold-dark);
+}
+
 .btn-primary {
   display: inline-block;
   width: 100%;

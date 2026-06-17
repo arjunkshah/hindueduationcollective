@@ -95,6 +95,28 @@
           </div>
 
           <div class="form-group">
+            <label>Where did you hear about us? *</label>
+            <div class="radio-group">
+              <label><input type="radio" name="heard_from" value="In-person event" required /> In-person event</label>
+              <label><input type="radio" name="heard_from" value="Social media" /> Social media</label>
+              <label><input type="radio" name="heard_from" value="Word of mouth" id="heard-word-of-mouth" /> Word of mouth</label>
+            </div>
+          </div>
+
+          <div class="form-group" id="referred-by-group" hidden>
+            <label for="referred_by">Who told you about us? (optional)</label>
+            <select id="referred_by" name="referred_by">
+              <option value="">Select a team member</option>
+              <option value="Arjun Shah">Arjun Shah</option>
+              <option value="Vivaan P.">Vivaan P.</option>
+              <option value="Shashwath M.">Shashwath M.</option>
+              <option value="Siddhant S.">Siddhant S.</option>
+              <option value="Amit S.">Amit S.</option>
+              <option value="Anay D.">Anay D.</option>
+            </select>
+          </div>
+
+          <div class="form-group">
             <label>I'm interested in:</label>
             <div class="checkbox-group">
               <label><input type="checkbox" name="interest[]" value="Learning about Hinduism" /> Learning about Hinduism</label>
@@ -136,6 +158,18 @@
       document.getElementById("form-success").style.display = "block";
       document.getElementById("signup-form").style.display = "none";
     }
+
+    const heardRadios = document.querySelectorAll('input[name="heard_from"]');
+    const referredByGroup = document.getElementById("referred-by-group");
+    const referredBySelect = document.getElementById("referred_by");
+
+    heardRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const isWordOfMouth = document.getElementById("heard-word-of-mouth").checked;
+        referredByGroup.hidden = !isWordOfMouth;
+        if (!isWordOfMouth) referredBySelect.value = "";
+      });
+    });
   </script>
 </body>
 </html>
