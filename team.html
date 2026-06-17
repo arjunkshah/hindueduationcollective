@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team — Hindu Education Collective</title>
+  <meta name="description" content="Meet the team behind the Hindu Education Collective." />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Hindu Education Collective logo" />
+        <span class="brand-text">
+          <span class="brand-name">Hindu Education Collective</span>
+          <span class="brand-tagline">America's Hindu media company</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.site-nav').classList.toggle('open')">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">Mission</a>
+        <a href="team.html" class="active">Team</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <h1>Our Team</h1>
+      <p class="tagline">The people behind the mission</p>
+      <div class="gold-line"></div>
+      <p class="lead">
+        Meet the dedicated members of the Hindu Education Collective — young Hindus working
+        together to share our faith with the world.
+      </p>
+    </section>
+
+    <div class="team-grid" id="team-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Hindu Education Collective. All rights reserved.</p>
+      <p>
+        <a href="mailto:hindueducationcollective@gmail.com">hindueducationcollective@gmail.com</a>
+      </p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/hindueducationcollective/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@HinduEducationCollective" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://hindueducationcollective.me" target="_blank" rel="noopener">hindueducationcollective.me</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    fetch("data/team.json")
+      .then((res) => res.json())
+      .then((members) => {
+        const grid = document.getElementById("team-grid");
+        grid.innerHTML = members
+          .map((m) => {
+            const photoHtml = m.photo
+              ? `<img src="${m.photo}" alt="${m.name}" />`
+              : `<span aria-hidden="true">ॐ</span>`;
+            return `
+              <article class="team-card">
+                <div class="team-photo">${photoHtml}</div>
+                <div class="team-info">
+                  <h3>${m.name}</h3>
+                  <p class="role">${m.role}</p>
+                  <p>${m.bio}</p>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      })
+      .catch(() => {
+        document.getElementById("team-grid").innerHTML =
+          '<p class="team-placeholder">Team profiles will be added soon.</p>';
+      });
+  </script>
+</body>
+</html>
